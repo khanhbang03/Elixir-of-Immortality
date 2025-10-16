@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Elixir of Immortality — eBite giả tưởng</title>
+<style>
+  :root{
+    --bg:#0f1022;
+    --card:#0b1220;
+    --accent:#ff4d6d;
+    --glow:#ff9bb3;
+    --muted:#b6c0d1;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:Inter, system-ui, Arial;
+    background:
+      radial-gradient(800px 400px at 10% 10%, rgba(255,77,109,0.06), transparent 6%),
+      radial-gradient(600px 300px at 90% 80%, rgba(79,184,255,0.03), transparent 8%),
+      var(--bg);
+    color:#eef2ff;
+    padding:24px;
+  }
+
+  .card{
+    width:100%;
+    max-width:920px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:18px;
+    padding:24px;
+    display:flex;
+    gap:20px;
+    box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+    align-items:center;
+  }
+
+  .left{
+    flex:1;
+    min-height:380px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+
+  .elixir-bottle{
+    width:260px;
+    height:320px;
+    border-radius:18px;
+    background:linear-gradient(180deg,#0b1220,#0d0f1a);
+    box-shadow: inset 0 8px 30px rgba(255,77,109,0.06), 0 12px 40px rgba(2,6,23,0.6);
+    position:relative;
+    padding:18px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    overflow:visible;
+  }
+
+  .liquid{
+    width:180px;
+    height:160px;
+    background:linear-gradient(180deg,var(--accent),#ff2b55);
+    border-radius:90px 90px 24px 24px;
+    box-shadow:0 8px 30px rgba(255,77,109,0.18), 0 2px 8px rgba(0,0,0,0.4) inset;
+    position:relative;
+    transform-origin:center bottom;
+    transition:height .6s cubic-bezier(.2,.9,.3,1), transform .35s ease;
+  }
+  .liquid.sparkle{
+    animation:liquidSparkle 1.4s ease infinite;
+  }
+  @keyframes liquidSparkle{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+    100%{transform:translateY(0)}
+  }
+
+  .bottle-neck{
+    position:absolute;
+    top:-26px;
+    width:80px;
+    height:48px;
+    border-radius:12px;
+    background:linear-gradient(180deg,#0b0e16,#11131a);
+    border:2px solid rgba(255,255,255,0.02);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  .ribbon{
+    position:absolute;
+    left:12px; top:12px;
+    background:linear-gradient(90deg,#ff667f,#ff3b6f);
+    padding:6px 10px;
+    border-radius:8px;
+    font-weight:700;
+    font-size:13px;
+    box-shadow:0 6px 20px rgba(255,75,110,0.12);
+  }
+
+  .controls{
+    width:320px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  h1{margin:0;font-size:20px}
+  p.lead{margin:6px 0 12px;color:var(--muted);font-size:14px}
+
+  .btn{
+    padding:12px 14px;
+    border-radius:12px;
+    border:0;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(180deg,var(--accent),#e92b54);
+    color:white;
+    box-shadow:0 8px 26px rgba(255,77,109,0.14);
+    transition:transform .12s ease;
+  }
+  .btn:active{transform:translateY(2px)}
+  .btn.ghost{
+    background:transparent;
+    color:var(--glow);
+    border:2px solid rgba(255,155,179,0.08);
+    box-shadow:none;
+  }
+
+  .status{
+    margin-top:6px;
+    padding:10px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.02);
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  .badge{
+    display:inline-block;
+    padding:8px 12px;
+    border-radius:999px;
+    font-weight:800;
+    background:linear-gradient(90deg,#2bffda, #6fefff);
+    color:#022;
+    margin-top:10px;
+    box-shadow:0 8px 30px rgba(20,255,220,0.06);
+  }
+
+  /* glam glow when immortal */
+  .glow-layer{
+    position:absolute;
+    inset: -18px;
+    border-radius:22px;
+    pointer-events:none;
+    opacity:0;
+    box-shadow:0 0 60px 20px rgba(255,77,109,0.04);
+    transition:opacity .6s ease;
+  }
+  .glow-layer.on{opacity:1; box-shadow:0 0 110px 40px rgba(255,77,109,0.14);}
+
+  .floating-orb{
+    position:absolute;
+    width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(180deg,#ffdfeb,#ffb6c7);
+    box-shadow:0 10px 28px rgba(255,77,109,0.18);
+    opacity:0;
+    transform:translateY(0);
+  }
+  /* positions for orbs */
+  .orb1{left:6%; top:10%}
+  .orb2{right:6%; top:18%}
+  .orb3{left:18%; bottom:6%}
+  .orb4{right:18%; bottom:8%}
+
+  .orb-show{animation:orbPop .95s ease forwards}
+  @keyframes orbPop{
+    0%{opacity:0; transform:scale(.3) translateY(6px)}
+    40%{opacity:1; transform:scale(1.05) translateY(-6px)}
+    100%{opacity:0; transform:scale(.4) translateY(-28px)}
+  }
+
+  .note{color:var(--muted);font-size:13px;margin-top:8px}
+
+  @media (max-width:880px){
+    .card{flex-direction:column; gap:14px}
+    .controls{width:100%}
+  }
+</style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="Elixir of Immortality eBite">
+    <div class="left">
+      <div class="elixir-bottle" id="bottle" aria-hidden="false">
+        <div class="ribbon">ELIXIR</div>
+        <div class="bottle-neck">TOP</div>
+
+        <div class="liquid" id="liquid" style="height:160px"></div>
+
+        <div class="glow-layer" id="glow"></div>
+
+        <!-- floating orbs (life energy) -->
+        <div class="floating-orb orb1" id="orb1"></div>
+        <div class="floating-orb orb2" id="orb2"></div>
+        <div class="floating-orb orb3" id="orb3"></div>
+        <div class="floating-orb orb4" id="orb4"></div>
+      </div>
+    </div>
+
+    <div class="controls" role="region" aria-label="Controls">
+      <h1>Elixir of Immortality</h1>
+      <p class="lead">Một eBite giả tưởng — nhấn "Uống" để cảm nhận hiệu ứng bất tử (chỉ là trò chơi, không mô tả bạo lực).</p>
+
+      <div style="display:flex; gap:10px;">
+        <button class="btn" id="drinkBtn">Uống elixir ✨</button>
+        <button class="btn ghost" id="sipBtn">Nhấp 1 chút (sip)</button>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <button class="btn ghost" id="resetBtn">Làm mới</button>
+        <button class="btn ghost" id="storyBtn">Xem câu chuyện</button>
+      </div>
+
+      <div class="status" id="status">Trạng thái: <strong id="statText">Hữu hạn</strong></div>
+      <div class="note">Mình tránh mọi mô tả bạo lực — đây là một cốt truyện fantasy / sci-fi vui.</div>
+
+      <div class="badge" id="immBadge" style="display:none">KHÔNG THỂ CHẾT</div>
+    </div>
+  </div>
+
+<script>
+  const drinkBtn = document.getElementById('drinkBtn');
+  const sipBtn = document.getElementById('sipBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const storyBtn = document.getElementById('storyBtn');
+  const liquid = document.getElementById('liquid');
+  const glow = document.getElementById('glow');
+  const statText = document.getElementById('statText');
+  const immBadge = document.getElementById('immBadge');
+  const orbs = [document.getElementById('orb1'), document.getElementById('orb2'), document.getElementById('orb3'), document.getElementById('orb4')];
+
+  let dose = 0;
+  let immortal = false;
+
+  function showOrbs(){
+    for(let i=0;i<orbs.length;i++){
+      const o = orbs[i];
+      o.classList.remove('orb-show');
+      void o.offsetWidth;
+      setTimeout(()=> o.classList.add('orb-show'), i*120);
+    }
+  }
+
+  function drink(full = true){
+    if (immortal) {
+      // already immortal — playful feedback
+      statText.textContent = "Đã bất tử ✨";
+      showPulse("Bạn đã bất tử rồi — không cần thêm!");
+      return;
+    }
+    dose += full ? 3 : 1;
+    // lower liquid height to simulate drinking
+    const newH = Math.max(20, 160 - dose * 36);
+    liquid.style.height = newH + "px";
+    liquid.classList.add('sparkle');
+    setTimeout(()=> liquid.classList.remove('sparkle'), 900);
+
+    // small glow effect and orbs
+    glow.classList.add('on');
+    showOrbs();
+    setTimeout(()=> glow.classList.remove('on'), 1400);
+
+    // update state
+    if (dose >= 3){
+      immortal = true;
+      statText.textContent = "ĐÃ BẤT TỬ ✨";
+      immBadge.style.display = "inline-block";
+      // celebratory animation: pulse bottle glow
+      celebrate();
+    } else {
+      statText.textContent = "Nâng cấp năng lực… (liều " + dose + ")";
+    }
+  }
+
+  function celebrate(){
+    // quick pulse animation on bottle (scale)
+    const bottle = document.getElementById('bottle');
+    bottle.animate([
+      { transform: 'scale(1)' },
+      { transform: 'scale(1.03)' },
+      { transform: 'scale(1)' }
+    ], { duration: 700, easing: 'cubic-bezier(.2,.9,.3,1)'});
+    showPulse("Bạn đã uống elixir — trở nên bất tử trong cốt truyện!");
+  }
+
+  function showPulse(msg){
+    const original = statText.textContent;
+    statText.textContent = msg;
+    setTimeout(()=> {
+      statText.textContent = immortal ? "ĐÃ BẤT TỬ ✨" : original;
+    }, 1400);
+  }
+
+  drinkBtn.addEventListener('click', ()=> drink(true));
+  sipBtn.addEventListener('click', ()=> drink(false));
+
+  resetBtn.addEventListener('click', ()=>{
+    dose = 0; immortal = false;
+    liquid.style.height = "160px";
+    statText.textContent = "Hữu hạn";
+    immBadge.style.display = "none";
+    showPulse("Đã làm mới.");
+  });
+
+  storyBtn.addEventListener('click', ()=>{
+    // show a short fictional prompt — non-violent
+    alert("Truyện ngắn:\n\nMột nhà giả kim tìm thấy lọ elixir đỏ trong thư viện bị lãng quên. Uống từng ngụm, họ nhận ra bất tử không chỉ là sự trường tồn về thể xác mà còn là trách nhiệm chăm sóc thế giới. Cốt truyện khám phá giá trị, kí ức, và hậu quả của việc sống mãi.");
+  });
+
+  // make keyboard friendly
+  [drinkBtn, sipBtn, resetBtn, storyBtn].forEach(b=>{
+    b.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') b.click();
+    });
+  });
+
+  // small autoplay hint for mobile: tap bottle to sip
+  document.getElementById('bottle').addEventListener('click', ()=> {
+    if (!immortal) drink(false);
+  });
+</script>
+</body>
+</html>
